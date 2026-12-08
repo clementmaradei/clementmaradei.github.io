@@ -192,7 +192,7 @@ a:hover {
 }
 
 .theme-toggle:hover,
-.theme-toggle[aria-pressed="true"],
+.theme-toggle.is-dark,
 .profile-links a:hover {
   background: var(--highlight);
 }

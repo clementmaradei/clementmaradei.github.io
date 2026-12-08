@@ -33,7 +33,7 @@
             <li><a href="index_fr.html" lang="fr" hreflang="fr" aria-current="page">Français</a></li>
           </ul>
         </nav>
-        <button class="theme-toggle" type="button" aria-pressed="false" hidden>Mode sombre</button>
+        <button class="theme-toggle" type="button" data-light-label="Mode clair" hidden>Mode sombre</button>
       </div>
     </div>
   </header>
@@ -48,7 +48,6 @@
       <ul class="profile-links" role="list">
         <li><a class="contact-link" href="mailto:clement.maradei@inria.fr">Contact</a></li>
         <li><a href="https://hal.science/search/index/?authFullName_s=Cl%C3%A9ment+Maradei&amp;q=%2A">HAL</a></li>
-        <li><a href="https://github.com/clementmaradei">GitHub</a></li>
       </ul>
     </div>
 
@@ -73,7 +72,7 @@
           <p class="authors">Zhaonan Dong, <strong>Clément Maradei</strong> et Martin Vohralík</p>
         </li>
         <li>
-          <p class="meta">Chapitre 3 de la thèse</p>
+          <p class="meta">Article en préparation</p>
           <h3 lang="en"><var>p</var>-robust Multilevel Solver Using Reference-Patch Preconditioning</h3>
         </li>
       </ul>
@@ -82,12 +81,13 @@
     <section class="section" id="thesis" aria-labelledby="thesis-title">
       <h2 id="thesis-title">Thèse et soutenance</h2>
       <div class="prose">
+        <h3>Solveurs multigrilles p-robustes à coût calculatoire réduit pour les discrétisations par éléments finis d’ordre élevé</h3>
         <p>J’ai soutenu mon doctorat le <time datetime="2026-12-03">3 décembre 2026</time> à <a href="https://www.sorbonne-universite.fr/">Sorbonne Université</a>. J’ai mené ces travaux au sein de l’<a href="https://team.inria.fr/serena/">équipe SERENA</a> d’Inria Paris, sous la direction de <a href="https://who.paris.inria.fr/Martin.Vohralik/">Martin Vohralík</a> et avec le co-encadrement de <a href="https://who.paris.inria.fr/Dong.Zhaonan/Home.html">Zhaonan Dong</a>.</p>
         <p><a href="soutenance.pdf">Diapositives de soutenance (PDF, en anglais)</a></p>
         <ol class="chapter-list">
-          <li><strong>Résolutions par élément.</strong> Une suite de problèmes sur les éléments remplace chaque résolution sur un patch de sommet. Les traces transmises d’un élément à l’autre assurent la conformité de la correction. La preuve de contraction repose sur une hypothèse dont la constante peut dépendre du degré polynomial.</li>
-          <li><strong>Approximation par patchs de référence.</strong> Une même factorisation est réutilisée sur les patchs d’une même classe. Sous les hypothèses étudiées, la contraction du solveur multigrille et les bornes de l’estimateur d’erreur algébrique sont robustes par rapport au degré polynomial.</li>
-          <li><strong>Préconditionnement par patchs de référence.</strong> La factorisation de référence sert de préconditionneur pour un gradient conjugué local qui affine la correction jusqu’à une tolérance prescrite. L’analyse donne des bornes de conditionnement indépendantes du degré polynomial et établit, sous les hypothèses du chapitre, une contraction globale robuste en ce degré.</li>
+          <li><strong>Résolutions par élément.</strong> Une suite de petits problèmes sur les éléments remplace chaque résolution sur un patch de sommet et réduit le coût local. Les traces transmises entre éléments assurent la conformité de la correction. La contraction est établie sous une hypothèse dont la constante peut dépendre du degré polynomial.</li>
+          <li><strong>Approximation par patchs de référence.</strong> Une factorisation de référence partagée par classe de patchs réduit le nombre de factorizations à calculer et à stocker. Sous les hypothèses de l’analyse, la contraction multigrille et les bornes de l’estimateur d’erreur algébrique sont uniformes en degré polynomial, avec des constantes qui dépendent de la géométrie des patchs.</li>
+          <li><strong>Solveur multiniveau p-robuste avec préconditionnement par patchs de référence</strong>. Le gradient conjugué préconditionné réutilise la factorisation de référence pour affiner la correction locale jusqu’à la tolérance prescrite, sans factoriser la matrice du patch physique. Sous les hypothèses de l’analyse, les bornes de conditionnement local et de contraction globale sont indépendantes du degré polynomial.</li>
         </ol>
       </div>
     </section>

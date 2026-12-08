@@ -14,10 +14,13 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const toggle = document.querySelector(".theme-toggle");
+    const darkLabel = toggle.textContent;
     const isDark = () =>
       root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
     const updateToggle = () => {
-      toggle.setAttribute("aria-pressed", String(isDark()));
+      const dark = isDark();
+      toggle.textContent = dark ? toggle.dataset.lightLabel : darkLabel;
+      toggle.classList.toggle("is-dark", dark);
     };
 
     updateToggle();

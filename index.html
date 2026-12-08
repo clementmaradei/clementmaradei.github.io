@@ -33,7 +33,7 @@
             <li><a href="index_fr.html" lang="fr" hreflang="fr">Français</a></li>
           </ul>
         </nav>
-        <button class="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
+        <button class="theme-toggle" type="button" data-light-label="Light mode" hidden>Dark mode</button>
       </div>
     </div>
   </header>
@@ -48,7 +48,6 @@
       <ul class="profile-links" role="list">
         <li><a class="contact-link" href="mailto:clement.maradei@inria.fr">Contact</a></li>
         <li><a href="https://hal.science/search/index/?authFullName_s=Cl%C3%A9ment+Maradei&amp;q=%2A">HAL</a></li>
-        <li><a href="https://github.com/clementmaradei">GitHub</a></li>
       </ul>
     </div>
 
@@ -73,7 +72,7 @@
           <p class="authors">Zhaonan Dong, <strong>Clément Maradei</strong> and Martin Vohralík</p>
         </li>
         <li>
-          <p class="meta">Thesis chapter 3</p>
+          <p class="meta">Article in preparation</p>
           <h3><var>p</var>-robust Multilevel Solver Using Reference-Patch Preconditioning</h3>
         </li>
       </ul>
@@ -82,12 +81,13 @@
     <section class="section" id="thesis" aria-labelledby="thesis-title">
       <h2 id="thesis-title">Thesis and defense</h2>
       <div class="prose">
+        <h3>Efficient p-Robust Multigrid Solvers for High-Order Finite Element Discretizations</h3>
         <p>I defended my PhD on <time datetime="2026-12-03">3 December 2026</time> at <a href="https://www.sorbonne-universite.fr/en">Sorbonne University</a>. I carried out my doctoral research in the <a href="https://team.inria.fr/serena/">SERENA team</a> at Inria Paris, under the supervision of <a href="https://who.paris.inria.fr/Martin.Vohralik/">Martin Vohralík</a> and the co-supervision of <a href="https://who.paris.inria.fr/Dong.Zhaonan/Home.html">Zhaonan Dong</a>.</p>
         <p><a href="soutenance.pdf">Defense slides (PDF)</a></p>
         <ol class="chapter-list">
-          <li><strong>Elementwise solves.</strong> A sequence of element problems replaces each vertex-patch solve. Passing traces from one element to the next ensures that the patch correction is conforming. The contraction proof relies on an assumption whose constant may depend on the polynomial degree.</li>
-          <li><strong>Reference-patch approximation.</strong> A single factorization is reused across patches of the same class. Under the assumptions of the analysis, multigrid contraction and bounds for the algebraic error estimator are robust with respect to the polynomial degree.</li>
-          <li><strong>Reference-patch preconditioning.</strong> The reference factorization preconditions a local conjugate gradient solve that refines the correction to a prescribed tolerance. The analysis gives condition number bounds independent of the polynomial degree and establishes degree-robust global contraction under the chapter’s assumptions.</li>
+          <li><strong>Elementwise solves.</strong> A sequence of small element problems replaces each vertex-patch solve, reducing the local cost. Passing traces between elements keeps the correction conforming. Contraction is proved under an assumption whose constant can depend on the polynomial degree.</li>
+          <li><strong>Reference-patch approximation.</strong> Sharing one reference factorization per patch class reduces the number of factorizations to compute and store. Under the assumptions of the analysis, multigrid contraction and bounds for the algebraic error estimator are uniform in the polynomial degree, with constants that depend on the patch geometry.</li>
+          <li><strong>p-robust Multilevel Solver Using Reference-Patch Preconditioning</strong>. Preconditioned conjugate gradients reuse the reference factorization to refine each local correction to the prescribed tolerance without factoring the physical patch matrix. Under the assumptions of the analysis, the local condition number and global contraction bounds are independent of the polynomial degree.</li>
         </ol>
       </div>
     </section>
